@@ -1,3 +1,5 @@
+# MMS
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
@@ -34,3 +36,42 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Database (Prisma + PostgreSQL)
+
+This project is wired to use Prisma ORM with PostgreSQL.
+
+1. Configure environment
+
+- Copy `.env.example` to `.env` and adjust `DATABASE_URL` if needed.
+- Optionally start a local Postgres via Docker:
+
+Optional (Docker):
+
+```powershell
+docker compose up -d
+```
+
+1. Install deps and generate Prisma Client
+
+Optional:
+
+```powershell
+npm install
+npm run prisma:generate
+```
+
+1. Create DB schema and seed
+
+Optional:
+
+```powershell
+npm run prisma:migrate
+npm run db:seed
+```
+
+1. Test the API
+
+- Start the dev server: `npm run dev`
+- Open `http://localhost:3000/api/users` to list users.
+- POST a user (JSON): `{ "email": "you@example.com", "name": "You" }`.
